@@ -1,6 +1,8 @@
 const languageTabs = Array.from(document.querySelectorAll('.policy nav a'));
 const panels = languageTabs.map(tab => document.getElementById(tab.hash.slice(1)));
 const tablist = document.querySelector('.policy nav');
+const heading = document.querySelector('.policy h1');
+const description = document.querySelector('meta[name="description"]');
 tablist.setAttribute('role', 'tablist');
 languageTabs.forEach((tab, index) => {
   tab.setAttribute('role', 'tab');
@@ -16,6 +18,10 @@ function selectTab(index, focus = false) {
     panels[i].hidden = !selected;
   });
   document.documentElement.lang = panels[index].lang;
+  const isEnglish = panels[index].lang === 'en';
+  heading.textContent = isEnglish ? 'Privacy' : 'Privacidade';
+  document.title = isEnglish ? 'TapRoute — Privacy | My App Nook' : 'TapRoute — Privacidade | My App Nook';
+  description.content = isEnglish ? 'TapRoute privacy policy.' : 'Política de privacidade do TapRoute.';
   if (focus) languageTabs[index].focus();
 }
 function browserTab() {
